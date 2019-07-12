@@ -7,10 +7,15 @@
     * IKE establishes the shared security policy and authenticated keys. 
     * ISAKMP uses IKE for key exchange. 
 * Defines payloads for exchanging key generation and authentication data.
-* Allows an entity initiation communications to indicate which CAs it supports. 
+* Allows an entity's initial communications to indicate which certificate authorities (CAs) it supports. 
+* Overall, 4 goals
+    * 1. authenticating a communicating peer
+    * 2. creation and management of security associations
+    * 3. key generation techniques
+    * 4. threat mitigation
 
 ## Security Associations (SA)
-* In general, the relationship between tow or more entities that describes how the entities will utilize security series to communicate securely. 
+* In general, the relationship between two or more entities that describes how the entities will utilize security series to communicate securely. 
 * Contain all information required for execution of various network security services
     * IP layer services (header authentication, payload encapsulation)
     * transport or application layer services 
@@ -27,22 +32,22 @@
     * indicates the authentication method
     * indicates key exchange
     * If a basic set of security attributes is already in place, initial ISAKMP exchange may be skipped. The establishment of a security association can be done directly. 
-2. Established SA can be used for subsequent communications. 
+2. Established Security Association (SA) can be used for subsequent communications. 
 
 ## Authentication
 * Important to authenticate the entity at the other end of communication. 
 * Two categories of authentication mechanisms
-1. strong
-    * Digital Signature Standard (DDS)
-    * Rivest-Shamir-Adleman (RSA) signature
-2. weak
-    * clear text keys
-    * one way hashed, poorly chosen keys
+    * 1. strong
+        * Digital Signature Standard (DDS)
+        * Rivest-Shamir-Adleman (RSA) signature
+    * 2. weak
+        * clear text keys
+        * one way hashed, poorly chosen keys
 
 ## Naming 
 * Entity's name is its identity.
 * Bound to public keys
-* CA defines naming semantics
+* Certificate Authority (CA) defines naming semantics
 * Certificate verified => name verified => name has meaning within CA 
 * EX: Web of Trust 
     * Names bound with public keys. 
