@@ -9,10 +9,10 @@
 * Defines payloads for exchanging key generation and authentication data.
 * Allows an entity's initial communications to indicate which certificate authorities (CAs) it supports. 
 * Overall, 4 goals
-    * 1. authenticating a communicating peer
-    * 2. creation and management of security associations
-    * 3. key generation techniques
-    * 4. threat mitigation
+    * 1.authenticating a communicating peer
+    * 2.creation and management of security associations
+    * 3.key generation techniques
+    * 4.threat mitigation
 
 ## Security Associations (SA)
 * In general, the relationship between two or more entities that describes how the entities will utilize security series to communicate securely. 
