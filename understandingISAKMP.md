@@ -12,44 +12,7 @@
     1. authenticating a communicating peer
     2. creation and management of security associations
     3. key generation techniques
-    4. threat mitigation
-
-## Security Associations (SA)
-* In general, the relationship between two or more entities that describes how the entities will utilize security series to communicate securely. 
-* Contain all information required for execution of various network security services
-    * IP layer services (header authentication, payload encapsulation)
-    * transport or application layer services 
-    * self-protection of negotiation traffic
-* Must support host-oriented certificates for lower layer protocols and user-oriented certificates for higher level protocols.
-* Must support different encryption algorithms, authentication mechanisms, and key establishment algorithms for other security protocols, as well as IP Security. 
-
-## Goal 2: Creation and management of security associations
-### In creating/establishing
-* one side assumes the role of initiator and the other the role of responder
-* An SA establishment message consists of a single SA payload followed by at least one, maybe many, Proposal payloads and at least one, maybe many, Transform payloads associated with each Proposal payload
-    * Proposal payload provides the initiating entity with the capability to present the responder with protocols and security mechanisms for the SA being negotiated.
-        * Identifies protocol for which services and mechanisms are being negotiated. 
-        * Contains a Security Parameter Index (SPI).
-    * Transform payload provides the initiator the capability to present the responder multiple mechanisms for a given protocol.
-        * Allows imitator to present several possible supported transforms for proposed protocol.
-        * Contains specific security mechanisms to be used for the designated protocol
-### In managing, 
-* While bootstrapping, ISAKMP cannot assure security services so it must provide self protection. 
-* Thus, ISAKMP SAs managed in their own namespace
-* Uses two cookie fields in the ISAKMP header to identify ISAKMP SAs. 
-    * The message ID in the Header and SPI field in the Proposal payload are used during SA establishment to identify the SA
-* During the SA establishment, a SPI MUST be generated
-
-## Requirements 
-* SA establishment MUST be part of the key management protocol defined for IP based networks. 
-
-## Steps
-* As stated, the general definition states that ISAKMP provides the protocol exchanges to establish a security association between negotiation entities followed by the establishment of a security association by these negotiating entities on behalf of some protocol. 
-1. An initial protocol exchange allows a basic set of security attributes to be agreed upon
-    * indicates the authentication method
-    * indicates key exchange
-    * If a basic set of security attributes is already in place, initial ISAKMP exchange may be skipped. The establishment of a security association can be done directly. 
-2. Established Security Association (SA) can be used for subsequent communications. 
+    4. threat mitigation 
 
 ## Goal 1. Authenticating a communicating peer
 * Important to authenticate the entity at the other end of communication. 
@@ -74,6 +37,76 @@
         * DNSSEC = domain name system security extensions -> will provide signed entity keys in the DNS
         * PKIX = Public Key Infrastructure
     * If no infrastructure exists, the PGP Web of Trust certificates can be used
+
+## Goal 2: Creation and management of security associations
+### In creating/establishing
+* one side assumes the role of initiator and the other the role of responder
+* An SA establishment message consists of a single SA payload followed by at least one, maybe many, Proposal payloads and at least one, maybe many, Transform payloads associated with each Proposal payload
+    * Proposal payload provides the initiating entity with the capability to present the responder with protocols and security mechanisms for the SA being negotiated.
+        * Identifies protocol for which services and mechanisms are being negotiated. 
+        * Contains a Security Parameter Index (SPI).
+    * Transform payload provides the initiator the capability to present the responder multiple mechanisms for a given protocol.
+        * Allows imitator to present several possible supported transforms for proposed protocol.
+        * Contains specific security mechanisms to be used for the designated protocol
+### In managing, 
+* While bootstrapping, ISAKMP cannot assure security services so it must provide self protection. 
+* Thus, ISAKMP SAs managed in their own namespace
+* Uses two cookie fields in the ISAKMP header to identify ISAKMP SAs. 
+    * The message ID in the Header and SPI field in the Proposal payload are used during SA establishment to identify the SA
+* During the SA establishment, a SPI MUST be generated
+
+## Goal 3. Key Generation Techniques
+* Key Transport
+    * EX: RSA algorithm to encrypt a randomly generated session key with the recipient's public key. The recipient decrypts the random key using his private key. 
+        * Both sides have same session key that was created based on input from only one side of the communications
+    * Benefit of key transport: less computational overhead 
+* Key Generation 
+    * EX: Diffie-Hellman (D_H) algorithm
+        * Each user mathematically combines the other's public information along with their secret information to compute a shared secret value. 
+        * This secret value can be used as the session key.
+        * Method generates session key based on public and secret information held by both users. 
+    * Benefit is that key used for encryption is based on information held by both users
+* Authentication of Key Exchange
+    * During protocol: when each party provides proof it has the secret session key before the end of protocol
+    * After: authentication must occur in subsequent communications.
+* Key exchange symmetry
+    * symmetry provided if either party can initiate the exchange and exchanged messages can cross in transit without affected generated keys. 
+* Perfect Forward Secrecy
+    * If disclosure of longterm secret keying material does not compromise the secrecy of the exchanged keys from previous communications. 
+
+## Goal 4: Threat Mitigation
+* Anti-Clogging
+    * Cookie or anti-clogging token (ACT) can protect the computing resources without spending excessive CPU to determine identity.
+    * Aggressive memory management techniques SHOULD be employed by protocols using ISAKMP that do not go through an initial, anti-clogging only phase.
+* Connection Hijacking
+    * ISAKMP prevents connection hijacking by lining the authentication key exchange and security association exchanges
+        * Prevents complete authentication and then attacker sums in an impersonates one entity during the key and security association exchanges. 
+* Man-in-the-Middle Attacks
+ISAKMP prevents...
+    * insertion of messages -> linking ISAKMP exchanges
+    * deleted messages -> the ISAKMP protocol state machine being defined so deleted messages will not cause a partial SA to be created, the state machine will clear all state and return to idle. 
+    * reflection of messages -> new cookie with time variant material for each new SA establishment prevents attacks that involve replaying old messages. 
+    * redirected messages ->ISAKMP strong authentication requirement prevent an SA from being established with anyone other than the intended party. 
+ 
+## Security Associations (SA)
+* In general, the relationship between two or more entities that describes how the entities will utilize security series to communicate securely. 
+* Contain all information required for execution of various network security services
+    * IP layer services (header authentication, payload encapsulation)
+    * transport or application layer services 
+    * self-protection of negotiation traffic
+* Must support host-oriented certificates for lower layer protocols and user-oriented certificates for higher level protocols.
+* Must support different encryption algorithms, authentication mechanisms, and key establishment algorithms for other security protocols, as well as IP Security. 
+
+## Requirements 
+* SA establishment MUST be part of the key management protocol defined for IP based networks. 
+
+## Steps
+* As stated, the general definition states that ISAKMP provides the protocol exchanges to establish a security association between negotiation entities followed by the establishment of a security association by these negotiating entities on behalf of some protocol. 
+1. An initial protocol exchange allows a basic set of security attributes to be agreed upon
+    * indicates the authentication method
+    * indicates key exchange
+    * If a basic set of security attributes is already in place, initial ISAKMP exchange may be skipped. The establishment of a security association can be done directly. 
+2. Established Security Association (SA) can be used for subsequent communications. 
 
 ## Naming 
 * Entity's name is its identity.
