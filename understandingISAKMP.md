@@ -23,6 +23,23 @@
 * Must support host-oriented certificates for lower layer protocols and user-oriented certificates for higher level protocols.
 * Must support different encryption algorithms, authentication mechanisms, and key establishment algorithms for other security protocols, as well as IP Security. 
 
+## Goal 2: Creation and management of security associations
+### In creating/establishing
+* one side assumes the role of initiator and the other the role of responder
+* An SA establishment message consists of a single SA payload followed by at least one, maybe many, Proposal payloads and at least one, maybe many, Transform payloads associated with each Proposal payload
+    * Proposal payload provides the initiating entity with the capability to present the responder with protocols and security mechanisms for the SA being negotiated.
+        * Identifies protocol for which services and mechanisms are being negotiated. 
+        * Contains a Security Parameter Index (SPI).
+    * Transform payload provides the initiator the capability to present the responder multiple mechanisms for a given protocol.
+        * Allows imitator to present several possible supported transforms for proposed protocol.
+        * Contains specific security mechanisms to be used for the designated protocol
+### In managing, 
+* While bootstrapping, ISAKMP cannot assure security services so it must provide self protection. 
+* Thus, ISAKMP SAs managed in their own namespace
+* Uses two cookie fields in the ISAKMP header to identify ISAKMP SAs. 
+    * The message ID in the Header and SPI field in the Proposal payload are used during SA establishment to identify the SA
+* During the SA establishment, a SPI MUST be generated
+
 ## Requirements 
 * SA establishment MUST be part of the key management protocol defined for IP based networks. 
 
@@ -34,15 +51,29 @@
     * If a basic set of security attributes is already in place, initial ISAKMP exchange may be skipped. The establishment of a security association can be done directly. 
 2. Established Security Association (SA) can be used for subsequent communications. 
 
-## Authentication
+## Goal 1. Authenticating a communicating peer
 * Important to authenticate the entity at the other end of communication. 
 * Two categories of authentication mechanisms
     * 1. strong
-        * Digital Signature Standard (DDS)
-        * Rivest-Shamir-Adleman (RSA) signature
+        * Digital signatures
+            * Digital Signature Standard (DDS)
+            * Rivest-Shamir-Adleman (RSA) signature
+            * How public key digital signatures work
+                * each entity requires a public key and a private key
+                * certificates bind an entity's identity to its public keys and other security-related information
+                * requires third-party for authentication to create, sign and properly distribute certificates
+                * for more info, see [Schneier]  
     * 2. weak
         * clear text keys
-        * one way hashed, poorly chosen keys
+            * threat of reading with a network sniffer
+        * one way hashed, poorly chosen keys with low entropy
+        * passwords are not considered because of statements from Internet Architecture Board (IAB)
+* For strong authentication, need a Certificate Authority
+    * Require an infrastructure for generation, verification, revocation, management and distribution.
+    * Current work includes
+        * DNSSEC = domain name system security extensions -> will provide signed entity keys in the DNS
+        * PKIX = Public Key Infrastructure
+    * If no infrastructure exists, the PGP Web of Trust certificates can be used
 
 ## Naming 
 * Entity's name is its identity.
