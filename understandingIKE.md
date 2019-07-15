@@ -9,7 +9,7 @@
 
 ***
 
-#### Goal of IKE: 
+### Goal of IKE: 
 * combine Oakley (Orm96) and SKEME (SKEME) with ISAKMP to obtain authenticated keying material for ISAKMP and other security associations
     * Orm96 = series of key exchanges (modes) with detailed services of each 
         * perfect forward secrecy for keys, identity protection, and authentication
@@ -18,22 +18,94 @@
 #### Outcomes with IKE
 * Purpose = to negotiate and provide authenticated keying material for, security associations in a protected manner
 * Implement IKE can be used for negotiating virtual private networks (VPNs) and also for **providing a remote user from a remote site access to a secure host or network**
-* Can also use Client mode. 
+* Can also use Client Mode. 
     * Where the negotiating parties are not the endpoints for which security association negotiation is taking place.
     * identities of the end parties remain hidden.
 
+## Negotiated attributes
+* encryption algortim
+* hash algorithm
+* authentication method
+* information about a group over which to do Diffie-Hellman
+
 *** 
+
+### Exchanges
+
+#### Two Methods
+
+Main Mode
+
+* Instantiation of ISAKMP Identity Protect Exchange
+    * First two messages negotiate policy
+    * Next two exchange Diffie-Hellman public values and ancillary data (nonces)
+    * Last two authenticate the Diffie-Hellman Exchange
+* Influences the composition of payloads, not purpose 
+
+Aggressive Mode
+* instantiation of the ISAKMP Aggressive Exchange. 
+    * First two messages negotiate policy exchange Diffie-Hellman public values and ancillary data necessary for the exchange
+    * Second message authenticates the responder
+    * Third message authenticates the initiator and provides a proof of participation in the exchange
+    * Final message MAY NOT be sent under protection of ISAKMP SA allowing each party to postpone exponentiation until negotiation exchange is complete. If final payload is cleared, no final message is needed. 
+#### Two Phases
+##### Phase one
+ISAKMP peers establish a secure, authenticated channel with which to communicate
+    * called ISAKMP Security Association (SA)
+    * "Main Mode" and "Aggressive Mode" 
+
+##### Phase two
+Security Associations are negotiated on behalf of services such as IPsec or any other that needs key material and/or parameter negotiation
+ * "Quick Mode" MUST ONLY be used in phase 2 and accomplishes a phase 2 exchange
+ * "New Group Mode" is not really phase one or phase two but serves to establish a new group to be used in future negotiations. 
+
+***
 
 #### Notation / Definitions
 
 CKY-I & CKI-R
-  * Initiator's and Rsponder's cookie, respectively, from ISAKMP header.
+  * Initiator's and Responder's cookie, respectively, from ISAKMP header.
+
+g^xi and g^xr
+  * The Diffie-Hellman (DH) public values of the initiator and responder respectively
+
+g^xy
+  * The Diffie-Hellman shared secret. 
 
 HDR
-  * an ISAKMP header whose exchange type is the mode
+  * An ISAKMP header whose exchange type is the mode
   * HDR* indicates payload encryption
-SA
-  * an SA negotiation paylaod with one or more proposals
-  * **initiator MAY provide multiple proposals for negotiation; responded MUST reply with only one**
+
+IDx
+  * identification payload for "x".
+    * xii or xir for initiator or responder during phase one
+    * xui or xur for user initiator and responder during phase two
+
+KE
+  * Key exchange payload which contains the public information exchanged in a Diffie-Hellman exchange
+  * No particular encoding used for date of a KE payload
+
+Nx
+  * The nonce payload.
+  * x can be 
+    * i or r for ISAKMP initiator and responder respectively
+
+ < P > _ b 
+  * Indicates the body of payload <P>-- the ISAKMP generic vpayload is not included
+
+Perfect Forward Secrecy (PFS)
+  * Single key will permit access to only data protected by a single key.
+  * Key MUST NOT be used to derive any additional keys.
+  * Material derived MUST NOT be used to derive any more keys.
+
+Security Association (SA)
+  * An SA negotiation paylaod with one or more proposals
+  * **Initiator MAY provide multiple proposals for negotiation; responded MUST reply with only one**
+  * SA is a set of policy and keys used to protect information. 
+
+SAi_b
+  * Entire body of the SA payload (minus the ISAKMP generic header)-- i.e. the DOI, situation, all proposals and all transforms offered by the Initiator
+
 [x]
-  * indicates that x is optional
+  * Indicates that x is optional
+
