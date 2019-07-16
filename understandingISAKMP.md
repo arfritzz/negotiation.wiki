@@ -129,6 +129,7 @@ Defines the following
 ## Definitions
 * Certificates
     * bind a specific entity's identity to its public keys and other security information (ie privileges, clearances, compartments).
+    * used to provide user authentication and privacy
 * Domain of Interpretation
     * defines payload formats, exchange types, and conventions for name security-relevant information such as security policies or cryptographic algorithms and modes. 
 * Name
