@@ -1,8 +1,7 @@
 # Internet Security Association and Key Management Protocol (ISAKMP)
 
 ## General Overview
-* ISAKMP is the protocol that specifies the mechanics of the key exchange.
-    * Protocol for establishing Security Associations (SA) and cryptographic keys in an internet environment. 
+* ISAKMP is the protocol for establishing Security Associations (SA) and cryptographic keys in an internet environment. 
 * ISAKMP is a part of IKE. 
     * IKE establishes the shared security policy and authenticated keys. 
     * ISAKMP uses IKE for key exchange. 
