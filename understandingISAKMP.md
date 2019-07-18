@@ -120,10 +120,20 @@ ISAKMP prevents...
 Defines the following
 * A situation (the set of information that will be used to determine the required security service)
 * The set of security policies that must, and may, be supported.
-* A syntax fo the specification of proposed security services.
+* A syntax of the specification of proposed security services.
 * A scheme for naming security-relevant information, including encryption algorithms, key change algorithms, security policy attributes, and certificate authorities
 * The specific format of the various payload contents. 
 * Additional exchange types, if required. 
+
+## Certificate Authority
+
+A certificate authority is an entity that issues digital certificates. A digital certificate certifies the subject's ownership of a public key. Then, others can rely upon signatures or assertions made about the private key that correspond to the public key. Basically, a certificate authority is a trusted third party where the owner is one member and the other is the party relying on the certificate. 
+
+An example of implementing a certificate authority would be when browsing a website using HTTPS instead of HTTP. The goal is to provide communication between a client and a server that can protect against eavesdropping and tampering. 
+
+Again, as with a website, digital certificates are referred to as SSL certificates. The CA is the authority responsible for issuing SSL certificates publicly trusted by web browsers.  
+
+In the alice and bob example, the first thing to do is for alice to ask bob for his public key and bob has to transport the public key back to alice. charles intercepts alices message and can send his own public key to alice. Alice can then send the message thinking bob will get it but instead charles does. An interception! Charles can forward messages to bob. CA is a root of trust so bob goes to CA and tells the CA to valadate his public key. The CA attests that a key belongs to bob. 
 
 ## Definitions
 * Certificates
