@@ -153,3 +153,11 @@ In the alice and bob example, the first thing to do is for alice to ask bob for 
 
 ## Helpful References 
 * [Slide show presentation](https://www.slideshare.net/RajasekarVr/internet-security-association-and-key-management-protocol-isakmp)
+    * Two parties, Initiator and Responder, call ISAKMP to establish a SA
+    * There are two stages. 
+    1. Two peers negotiation a common ISAKMP SA
+        * negotiation for: encryption algorithms, hashing algorithms, authentication methods, and DH groups for key agreement
+        * pseudo random bit generator is negotiated 
+    2. ISAKMP SA is used to exchange key material for IPSec SA
+
+![Workflow](https://image.slidesharecdn.com/internetsecurityassociationandkeymanagementprotocolisakmp-170518141846/95/internet-security-association-and-key-management-protocol-isakmp-7-1024.jpg?cb=1495117146)
