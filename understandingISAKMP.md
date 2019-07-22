@@ -125,7 +125,7 @@ Defines the following
 * The specific format of the various payload contents. 
 * Additional exchange types, if required. 
 
-## Certificate Authority
+## Certificate Authority (4)
 
 A certificate authority is an entity that issues digital certificates. A digital certificate certifies the subject's ownership of a public key. Then, others can rely upon signatures or assertions made about the private key that correspond to the public key. Basically, a certificate authority is a trusted third party where the owner is one member and the other is the party relying on the certificate. 
 
@@ -176,3 +176,4 @@ In the alice and bob example, the first thing to do is for alice to ask bob for 
 1. RFC 2408
 2. [Ramalingam, Rajasekar. Internet Security Association and Key Management Protocol. ](https://www.slideshare.net/RajasekarVr/internet-security-association-and-key-management-protocol-isakmp)
 3. [RFC Sourcebook](http://www.networksorcery.com/enp/protocol/isakmp.htm)
+4. [Challen, Geoffery. What is a Certificate Authority?](https://www.youtube.com/watch?v=8ItJ-VqYo_s)
