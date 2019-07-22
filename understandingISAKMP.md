@@ -129,7 +129,7 @@ ISAKMP prevents...
 1. the initiator sends SA proposal 
 2. responder replies with its choice of protection suite
 3. & 4. keying information and authentication information exchanged
-4. shared key established when initiator processes message
+4. shared key established when initiator processes message. Then, the identity information is encrypted.
 
 ![](http://what-when-how.com/wp-content/uploads/2012/03/tmp36325.png)
 
