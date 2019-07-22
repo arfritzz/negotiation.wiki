@@ -107,6 +107,32 @@ ISAKMP prevents...
     * If a basic set of security attributes is already in place, initial ISAKMP exchange may be skipped. The establishment of a security association can be done directly. 
 2. Established Security Association (SA) can be used for subsequent communications. 
 
+#### More detailed steps (5)
+1. The communicating parties must establish an initiator and responder (2 nodes)
+2. The initiator sends the responder a proposal containing a list of protection suites in decreasing order
+3. Responder then selects one of the protection suites from proposal and indicates its selection back to imitator
+4. Generation of shared key once nodes agree on protection suite
+* The SA is composed of protection suite, shared keys, and identities of two parties
+
+#### Proposal communication (5)
+* ISAKMP proposal is encoded and carried in Proposal payload and one or more Transform payloads.
+    * Proposal payload specifics the security protocol which can be ISAKMP, IPsec ESP, IPsec AH
+    * Transform payload lists the exact algorithm of the security protocol
+
+#### Base exchange (5)
+* 4 total messages
+* KE = key exchange payload defined by ISAKMP framework
+* IDi = Identity information of the initiator, IDr = Identity information of the responder
+* Nonce = large random number 
+* KE = key exchange payload
+* HDR is the message header
+1. the initiator sends SA proposal 
+2. responder replies with its choice of protection suite
+3. & 4. keying information and authentication information exchanged
+4. shared key established when initiator processes message
+
+![](http://what-when-how.com/wp-content/uploads/2012/03/tmp36325.png)
+
 ## Naming 
 * Entity's name is its identity.
 * Bound to public keys
@@ -159,6 +185,7 @@ In the alice and bob example, the first thing to do is for alice to ask bob for 
         * negotiation for: encryption algorithms, hashing algorithms, authentication methods, and DH groups for key agreement
         * pseudo random bit generator is negotiated 
     2. ISAKMP SA is used to exchange key material for IPSec SA
+        * Phase II establishes SAs on behalf of other security protocols to protect data traffic 
 
 ![Workflow](https://image.slidesharecdn.com/internetsecurityassociationandkeymanagementprotocolisakmp-170518141846/95/internet-security-association-and-key-management-protocol-isakmp-7-1024.jpg?cb=1495117146)
        
@@ -177,3 +204,4 @@ In the alice and bob example, the first thing to do is for alice to ask bob for 
 2. [Ramalingam, Rajasekar. Internet Security Association and Key Management Protocol. ](https://www.slideshare.net/RajasekarVr/internet-security-association-and-key-management-protocol-isakmp)
 3. [RFC Sourcebook](http://www.networksorcery.com/enp/protocol/isakmp.htm)
 4. [Challen, Geoffery. What is a Certificate Authority?](https://www.youtube.com/watch?v=8ItJ-VqYo_s)
+5. [what-when-how ISAKMP Overview (IPv6 and IP security)](http://what-when-how.com/ipv6-advanced-protocols-implementation/internet-security-association-and-key-management-protocol-isakmp-overview-ipv6-and-ip-security/)
