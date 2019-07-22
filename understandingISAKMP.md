@@ -150,3 +150,6 @@ In the alice and bob example, the first thing to do is for alice to ask bob for 
     * a simplex (one-way channel) and logical connection that endorses and provides a secure data connection between network devices
 * Situation
     * contains all fo the security-relevant information that a system considers necessary to decide the security services required to protect the session being negotiated.
+
+## Helpful References 
+* [https://www.slideshare.net/RajasekarVr/internet-security-association-and-key-management-protocol-isakmp]
