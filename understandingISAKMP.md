@@ -161,16 +161,16 @@ In the alice and bob example, the first thing to do is for alice to ask bob for 
     2. ISAKMP SA is used to exchange key material for IPSec SA
 
 ![Workflow](https://image.slidesharecdn.com/internetsecurityassociationandkeymanagementprotocolisakmp-170518141846/95/internet-security-association-and-key-management-protocol-isakmp-7-1024.jpg?cb=1495117146)
-
-    * first exchange
-        * initiator cookie
-        * responder cookie
-        * security suite : ESP_DES and ESP HMAC-MD5
-    * second exchange
-        * SKEYID, SKEYID<sub>d</sub>, DKEYID<sub>a</sub>, SKEYID<sub>e</sub>, Nonce, and DH Key
-    * Third exchange 
-        * Hash = PBG(SKEYID, g<sup>xixy</sup> | CKY<sub>i</sub> | CKY<sub>r</sub> | SA<sub>i</sub> | ID_i)
-    * after third, phase 2 begins.     
+       
+* first exchange
+    * initiator cookie
+    * responder cookie
+    * security suite : ESP_DES and ESP HMAC-MD5
+* second exchange
+    * SKEYID, SKEYID <sub>d</sub>, DKEYID <sub>a</sub>, SKEYID <sub>e</sub>, Nonce, and DH Key
+* Third exchange 
+    * Hash = PBG(SKEYID, g <sup>xixy</sup> | CKY <sub>i</sub> | CKY <sub>r</sub> | SA <sub>i</sub> | ID_i)
+* after third, phase 2 begins.     
 
 ## References 
 1. RFC 2408
