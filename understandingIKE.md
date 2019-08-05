@@ -14,6 +14,10 @@
     * Orm96 = series of key exchanges (modes) with detailed services of each 
         * perfect forward secrecy for keys, identity protection, and authentication
     * SKEME = versatile key exchange technique with anonymity, repudiability, and quick key refreshment
+* IKE creates the cryptographic keys used to 
+    * authenticate IPsec peers, 
+    * negotiates and distributes IPsec encryption keys,
+    * automatically establishes IPsec security associations.
 
 #### Outcomes with IKE
 * Purpose = to negotiate and provide authenticated keying material for, security associations in a protected manner
@@ -48,16 +52,24 @@ Aggressive Mode
     * Second message authenticates the responder
     * Third message authenticates the initiator and provides a proof of participation in the exchange
     * Final message MAY NOT be sent under protection of ISAKMP SA allowing each party to postpone exponentiation until negotiation exchange is complete. If final payload is cleared, no final message is needed. 
+
 #### Two Phases
-##### Phase one
-ISAKMP peers establish a secure, authenticated channel with which to communicate
-    * called ISAKMP Security Association (SA)
+
+##### Phase one (authenticating peers)
+ISAKMP peers establish a secure, authenticated channel with which to negotiate the security associations (SAs)
     * "Main Mode" and "Aggressive Mode" 
 
-##### Phase two
-Security Associations are negotiated on behalf of services such as IPsec or any other that needs key material and/or parameter negotiation
+##### Phase two (establishing SA)
+Security Associations are negotiated for encrypting and authenticating the ensuing exchanges of user data.
  * "Quick Mode" MUST ONLY be used in phase 2 and accomplishes a phase 2 exchange
  * "New Group Mode" is not really phase one or phase two but serves to establish a new group to be used in future negotiations. 
+
+##### IKE Proposal (1)
+* an IKE proposal is a set of algorithms that two peers use to secure the IKE negotiation between them. 
+* The IKE negotiation begins with each peer agreeing on a common (shared) IKE policy (policy contains shared security parameters)
+    * can create multiple, prioritized policies at each peer to ensure that at least one policy matches a remove peer's policy.
+    * can select multiple algorithms and modulus groups from which peers can choose (you might want different proposals to give higher priority).
+    * can define several IKE proposals per VPN.
 
 ***
 
@@ -108,4 +120,9 @@ SAi_b
 
 [x]
   * Indicates that x is optional
+
+***
+
+#### Works Cited
+1. [Users Guide](https://www.cisco.com/c/en/us/td/docs/security/security_management/cisco_security_manager/security_manager/4-1/user/guide/CSMUserGuide_wrapper/vpipsec.html)
 
