@@ -30,6 +30,16 @@ The class is a data type we implemented for Negotiation. It has two constructors
 > | red : class   
 > | green : class.
 
+# Privacy Policy 
+
+There is a privacy policy for both the target and the appriser. For the appriser, the privacy policy protects the terms that can be sent in the request. There should be no terms in the request that compromise the appriser. For the target, there should be no terms sent in the proposal that compromise the target. Basically, both the target and the appriser should not share information that expose or jeopardize their system. 
+
+# Selection Policy 
+
+There is a selection policy for the target and appraiser. Once the target receives the request, it must determine which terms satisfy it. It uses the selection policy to determine acceptable terms and then the privacy policy to filter those terms. For the appraiser, the selection policy is useful after they have received the proposal. The appraiser implements the selection policy to choose the best term for attestation. 
+
 # Indexed Policy 
+
+
 
 # Dependent Policy
