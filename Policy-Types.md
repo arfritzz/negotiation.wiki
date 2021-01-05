@@ -1,22 +1,30 @@
 # Goal
 
-The goal of this page is to understand the different ways to implement the privacy policy. Currently, we have used the dependent types and indexed types. I am writing this to understand what we know and where we need to go. 
+The goal of this page is to understand the different ways to implement the Privacy Policy. Currently, we have used dependent types and indexed types. I am writing this to understand what we know and where we need to go. 
 
 # Remote Attestation 
 
-The goal of Remote Attestation is to allow an appriser to make trust decisions about a target. This is accomplished using Copland phrases where the appraiser is able to request that the target measure a component(s) of its system. The target then executes the measurement where the result generated is called evidence. 
+The goal of Remote Attestation is to allow an appriser to make trust decisions about a target. This is accomplished using Copland phrases where the appraiser is able to request that the target measure a component(s) of its system. The target then executes the measurement and generates a result. This result is called evidence. 
 
 # Negotiation 
 
+Currently, Remote Attestation supports an appraiser asking for a measurement to be performed and then the target executing that measurement and returning the evidence. The problem is this structure is too rigid for the variety of trust scenarios that exist. Thus, we introduce Negotiation. In Negotiation, an appraiser can send the target an attestation **request**. The request composed of the term that the apprisers wishes the target would generate evidence for. However, due to circumstances, the target may or may not be able to generate that evidence. In either case, the target generates a list of all possible terms that satisfy the request while also no sharing private information and send them back to the appriser as the **proposal**. The appriser looks at the proposal and selects a term that is deems acceptable for attestation and sends that term back to the target. The target and appriser then perform attestation to determine if the two systems should trust each other. 
+
 ## Terms 
 
-Terms are equivalent to the Mitre notation of a Copland Phrase. 
+Terms are equivalent to the Mitre notation of a Copland Phrase. Some examples of terms include hashing, signing, and copying. Terms can also be sequenced linearly and in parallel. There is also an "at" term where an appriser can request the measurement be taken at a certain place. 
 
 ## Evidence 
 
+Evidence is the result of appraisal. Each term becomes evidence according to the event semantics. For negotiation, the event semantics are out of scope. It is only important to note that terms produce evidence and some evidence may be deemed private and need to be kept secret. For example, the private key should never appear blatantly in the evidence as that could comprise the target. 
+
 ## Places 
 
+A place is the location where the measurement is occurring. An appriser uses places to ask the target to measure specific locations. Places are denoted with natural numbers. 
+
 ## Class
+
+The class is a data type we developed for Negotiation. It has two constructors: red and green. 
 
 # Indexed Policy 
 
