@@ -26,9 +26,9 @@ A place is the location where the measurement is occurring. An appriser uses pla
 
 The class is a data type we implemented for Negotiation. It has two constructors: red and green. The red constructor is used to state that the information is classified and should not be shared. The green constructor means that the term is does not violate any privacy policy and can be shared without compromising the system.  
 
-  `Inductive class : Type :=  
+> Inductive class : Type :=  
 > | red : class   
-> | green : class.`
+> | green : class.
 
 # Indexed Policy 
 
