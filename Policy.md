@@ -32,6 +32,8 @@ The class is a data type we implemented for Negotiation. It has two constructors
 
 # Privacy Policy 
 
+When the concept of Remote Attestation was born, five guiding principles were established. The one that impacts policy is the desire for **constrained disclosure**.That is, the target should be able to decide what information is shareable and what must be kept private. We represent this with our notion of privacy policy. 
+
 There is a privacy policy for both the target and the appriser. For the appriser, the privacy policy protects the terms that can be sent in the request. There should be no terms in the request that compromise the appriser. For the target, there should be no terms sent in the proposal that compromise the target. Basically, both the target and the appriser should not share information that expose or jeopardize their system. 
 
 # Selection Policy 
@@ -39,6 +41,8 @@ There is a privacy policy for both the target and the appriser. For the appriser
 There is a selection policy for the target and appraiser. Once the target receives the request, it must determine which terms satisfy it. It uses the selection policy to determine acceptable terms and then the privacy policy to filter those terms. For the appraiser, the selection policy is useful after they have received the proposal. The appraiser implements the selection policy to choose the best term for attestation. 
 
 # Indexed Policy 
+
+In negotiation, we must check to ensure that a term satisfies the privacy policy where it is not vulnerable to exposing the target system's 
 
 ```
   Inductive evidence : place -> Type :=
