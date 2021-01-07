@@ -56,7 +56,7 @@ There is a selection policy for the target and appraiser. Once the target receiv
 
 Dependent types are types where the input to the function dictates the output. For example, taking the front of an empty list will give you an error with normal types and the program may continue running. However, the front of an empty list using dependently typed language is never possible to get because the program will not run. There would be nothing to match on. 
 
-We apply the same principles here for our policy. We want to provably ensure that we never get a term or phrase that violates the target's privacy standards or does not give the appriser adequate information to make a trust decision about the target.  
+We apply the same principles here for our policy. We want to provably ensure that we never get a term or phrase that violates the target's privacy standards or lacks adequate information for the appriser to be able to make a trust decision about the target.  
 
 ## Indexed Policy 
 
@@ -76,7 +76,7 @@ In negotiation, we must check to ensure that a term satisfies the privacy policy
   | EAt : forall q, place -> evidence q -> evidence q.
 ```
 
-The `term` type is indexed by the type of evidence it produces. 
+The `term` type is indexed by the type of evidence it produces. Also, when crafting a term, we check if it meets the privacy policy. That is, that the term returns the proposition `True`. We write the actual term we want to use as well as providing a proof that the privacy policy does return `True`. An example of this can be seen below. 
 
 ```
   Inductive term p : (evidence p) -> Type :=
@@ -113,15 +113,17 @@ The Privacy Policy is where the magic happens. It is a fixpoint function that re
     end.
 ```
 
-Next, we test it out to make sure our policy goals are satisfied. We want to compute a hash of some blob. The blob is red, meaning that it is information the target does not wish to share 
+We tested our type system to make sure our policy goals are satisfied. In this example, we want to compute a hash of some blob. The blob is red, meaning that it is information the target does not wish to share. However, we see with the output that the measurement of the red blob is hidden with the hash operation, making it an acceptable term. 
  
 ```
   Lemma l3: forall p, privPolicy (EHash p). unfold privPolicy; auto. Qed.
   Compute THash (TMeas (EBlob AA red)) (l3 AA).
-  _: term (EHash AA)_
+  : term (EHash AA)
 ```
 
 ## Dependent Policy
+
+In looking at our dependent policy, we see that the evidence type is not a dependent type. 
 
   ``` 
   Inductive evidence : Type :=
