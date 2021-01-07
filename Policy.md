@@ -8,13 +8,13 @@ The goal of Remote Attestation is to allow an appriser to make trust decisions a
 
 # Negotiation 
 
-Currently, Remote Attestation supports an appraiser asking a target to perform some measurement where the target then executes that measurement and generates evidence to be returned to the appraiser. The problem is this structure is too rigid for the variety of trust scenarios that exist. Thus, we introduce Negotiation. In Negotiation, an appraiser can send the target an attestation **request**. The request composed of the term that the apprisers wishes the target would execute. However, due to situational circumstances and identities, the target may or may not be able to generate that evidence. In either case, the target generates a list of all possible terms that satisfy the request and sends them back to the appriser as the **proposal**. The appriser looks at the proposal and selects a term that it believes is the best for attestation. It sends that term back to the target where attestation is completed to determine if the two systems should trust each other. 
+Currently, Remote Attestation supports an appraiser asking a target to perform some measurement where the target then executes that measurement and generates evidence to be returned to the appraiser. The problem is, this structure is too rigid for the variety of trust scenarios that exist. The target is only offered a simply "yes, I will execute" or "no, I won't" without being able to provide any other options. Thus, we introduce Negotiation. In Negotiation, an appraiser can send the target an attestation **request**. The request composed of the term that the appriser wishes the target would execute. However, due to situational circumstances and identities, the target may or may not be able to generate that evidence. In either case, the target generates a list of all possible terms that satisfy the request and meet their privacy standards. The target then sends the term(s) back to the appriser in the **proposal**. The appriser looks at the proposal and selects a term that it believes is the best for attestation. It sends that term back to the target where attestation is completed to determine if the two systems should trust each other. 
 
-Negotiation exists in alignment with the Principles of Remote Attestation. There are five principles but we are specifically concerned with the principles of **constrained disclosure** and **comprehensive information**. We aim to ensure that the target 
+Negotiation exists in alignment with the Principles of Remote Attestation. There are five principles but we are specifically concerned with the principles of **constrained disclosure** and **comprehensive information**. We aim to ensure that the target does not disclose private information to protect the place's interest. The appraiser desires comprehensive information. We use the selection policy to ensure that the target chooses the situationally dependent best protocol for attestation. 
 
 ## Terms 
 
-Terms are equivalent to the Mitre notation of a Copland Phrase. Some examples of terms include hashing, signing, and copying. Terms can also be sequenced linearly and in parallel. There is also an "at" term where an appriser can request the measurement be taken at a certain place. 
+Terms are equivalent to the Mitre Copland Phrase. Some examples of terms include hashing, signing, and copying. Terms can also be sequenced linearly and in parallel. There is also an "at" term where an appriser can request the measurement be taken at a certain place. 
 
 ## Evidence 
 
@@ -22,29 +22,45 @@ Evidence is the result of appraisal. Each term becomes evidence according to the
 
 ## Places 
 
-A place is the location where the measurement is occurring. An appriser uses places to ask the target to measure specific locations. Places are denoted with natural numbers. 
+A place is the location where the measurement is occurring. An appriser uses places to ask the target to measure specific locations. Places are denoted with natural numbers in the Copland language. However, here, we made a type, `place`, as seen below, to better reason about places.  
+
+```
+  Inductive place : Type :=
+  | AA : place
+  | BB : place
+  | CC : place.
+
+``` 
 
 ## Class
 
 The class is a data type we implemented for Negotiation. It has two constructors: red and green. The red constructor is used to state that the information is classified and should not be shared. The green constructor means that the term is does not violate any privacy policy and can be shared without compromising the system.  
 
-> Inductive class : Type :=  
-> | red : class   
-> | green : class.
+```
+Inductive class : Type :=  
+| red : class   
+| green : class.
+```
 
 # Privacy Policy 
 
 When the concept of Remote Attestation was born, five guiding principles were established. The one that impacts policy is the desire for **constrained disclosure**.That is, the target should be able to decide what information is shareable and what must be kept private. We represent this with our notion of privacy policy. 
 
-There is a privacy policy for both the target and the appriser. For the appriser, the privacy policy protects the terms that can be sent in the request. There should be no terms in the request that compromise the appriser. For the target, there should be no terms sent in the proposal that compromise the target. Basically, both the target and the appriser should not share information that expose or jeopardize their system. 
+There is a privacy policy for both the target and the appriser. For the appriser, the privacy policy protects the terms that can be sent in the request. There should be no terms in the request that compromise the appriser. For the target, there should be no terms sent in the proposal that compromise the target. Basically, both the target and the appriser should not share information that expose or jeopardize their system. We want to be able to rule out these cases that violate statically. 
 
 # Selection Policy 
 
 There is a selection policy for the target and appraiser. Once the target receives the request, it must determine which terms satisfy it. It uses the selection policy to determine acceptable terms and then the privacy policy to filter those terms. For the appraiser, the selection policy is useful after they have received the proposal. The appraiser implements the selection policy to choose the best term for attestation. 
 
-# Indexed Policy 
+# Dependent Types 
 
-In negotiation, we must check to ensure that a term satisfies the privacy policy where it is not vulnerable to exposing the target system's 
+Dependent types are types where the input to the function dictates the output. For example, taking the front of an empty list will give you an error with normal types and the program may continue running. However, the front of an empty list using dependently typed language is never possible to get because the program will not run. There would be nothing to match on. 
+
+We apply the same principles here for our policy. We want to provably ensure that we never get a term or phrase that violates the target's privacy standards or does not give the appriser adequate information to make a trust decision about the target.  
+
+## Indexed Policy 
+
+In negotiation, we must check to ensure that a term satisfies the privacy policy to protect the place's interest. The first way to do this is to use indexed types. We index the `evidence` type on place.   
 
 ```
   Inductive evidence : place -> Type :=
@@ -58,7 +74,11 @@ In negotiation, we must check to ensure that a term satisfies the privacy policy
   | ESeq : forall p q r, evidence p -> evidence q -> evidence r
   | EPar : forall p q r, evidence p -> evidence q -> evidence r
   | EAt : forall q, place -> evidence q -> evidence q.
+```
 
+The `term` type is indexed by the type of evidence it produces. 
+
+```
   Inductive term p : (evidence p) -> Type :=
   | TMeas : forall e, term e
   | THash : forall e, term e -> privPolicy (EHash p) -> term (EHash p)
@@ -72,7 +92,11 @@ In negotiation, we must check to ensure that a term satisfies the privacy policy
       term e -> privPolicy e -> term f -> privPolicy f -> term (EPar p e f)
   | TAt : forall p' e, 
       term e -> privPolicy e -> term (EAt p' e).
+```
 
+The Privacy Policy is where the magic happens. It is indexed on the type of evidence that a term produces. The function definition appears like a predicate that returns some Prop. 
+
+```
   Fixpoint privPolicy p (e:evidence p): Prop :=
     match e with
     | EHash _ => True
@@ -89,7 +113,15 @@ In negotiation, we must check to ensure that a term satisfies the privacy policy
     end.
 ```
 
-# Dependent Policy
+Next, we test it out to make sure our policy goals are satisfied. We want to compute a hash of some blob. The blob is red, meaning that it is information the target does not wish to share 
+ 
+```
+  Lemma l3: forall p, privPolicy (EHash p). unfold privPolicy; auto. Qed.
+  Compute THash (TMeas (EBlob AA red)) (l3 AA).
+  _: term (EHash AA)_
+```
+
+## Dependent Policy
 
   ``` 
   Inductive evidence : Type :=
