@@ -94,7 +94,7 @@ The `term` type is indexed by the type of evidence it produces.
       term e -> privPolicy e -> term (EAt p' e).
 ```
 
-The Privacy Policy is where the magic happens. It is indexed on the type of evidence that a term produces. The function definition appears like a predicate that returns some Prop. 
+The Privacy Policy is where the magic happens. It is a fixpoint function that recursively checks to see if the evidence will satisfy the policy requirement. It is defined situationally and designed to return a Proposition. If a term is acceptable it is `True` and if it is not acceptable it is `False`. This definition of `privPolicy` is used to write the indexed type for terms. 
 
 ```
   Fixpoint privPolicy p (e:evidence p): Prop :=
