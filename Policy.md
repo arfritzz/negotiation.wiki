@@ -137,7 +137,9 @@ In looking at our dependent policy, we see that the evidence type is not a depen
   | ESeq : evidence -> evidence -> evidence
   | EPar : evidence -> evidence -> evidence
   | EAt : place -> evidence -> evidence.
+ ```
 
+ ```
   Inductive term : evidence -> Type :=
   | TMeas : forall e, term e
   | THash : forall e, term e -> term EHash
@@ -146,7 +148,9 @@ In looking at our dependent policy, we see that the evidence type is not a depen
   | TSeq : forall e f, term e -> term f -> term (ESeq e f)
   | TPar : forall e f, term e -> term f -> term (EPar e f)
   | TAt : forall e p, term e -> term (EAt p e).
+ ```
 
+ ```
   Fixpoint privPolicy (e:evidence): bool :=
     match e with
     | EHash => true
