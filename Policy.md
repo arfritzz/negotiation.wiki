@@ -139,6 +139,8 @@ In looking at our dependent policy, we see that the evidence type is not a depen
   | EAt : place -> evidence -> evidence.
  ```
 
+I don't believe this term definition is an indexed type. 
+
  ```
   Inductive term : evidence -> Type :=
   | TMeas : forall e, term e
@@ -149,6 +151,8 @@ In looking at our dependent policy, we see that the evidence type is not a depen
   | TPar : forall e f, term e -> term f -> term (EPar e f)
   | TAt : forall e p, term e -> term (EAt p e).
  ```
+
+This privacy policy is a mapping from evidence to boolean. 
 
  ```
   Fixpoint privPolicy (e:evidence): bool :=
