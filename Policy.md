@@ -1,6 +1,6 @@
 # Goal
 
-The goal of this page is to understand the different ways to implement the Privacy Policy. Currently, we have used dependent types and indexed types. I am writing this to understand what we know and where we need to go. 
+The goal of this page is to understand the different ways to implement the Privacy Policy and Selection Policy. Currently, we have used dependent types and indexed types. I am writing this to understand what we know and where we need to go. 
 
 # Remote Attestation 
 
