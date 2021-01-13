@@ -39,3 +39,5 @@ The second way we defined terms included the privacy policy in the type definiti
 
 
 # Proposal 
+
+The proposal includes a list of all possible terms that the target generates that may satisfy the appraiser request. It is sent from the target to the appraiser. The proposal may include the exact term that the appraiser requested. If the requested term violates the target's privacy policy then that term would not be in the proposal.  
