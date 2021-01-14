@@ -50,3 +50,7 @@ The request looks like
 
 @<sub>p</sub> [(ASP _vc a p t_)]
 
+The possible evidence that may be returned is `mt`, for absence of evidence, `U hs (H vc)`, for a hash of the virus checker, 
+
+{mt, U hs (H vc), 
+
