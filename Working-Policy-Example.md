@@ -48,5 +48,5 @@ The first and simplest example is the virus checking example. In this case, the 
 
 The request looks like 
 
-@<sub>p</sub> [(ASP _vc_ _<span style="text-decoration:overline">SIGNAL_ACTIVE_LOW</span>a_ _p t_)]
+@<sub>p</sub> [(ASP _vc a p t_)]
 
