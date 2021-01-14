@@ -47,6 +47,6 @@ The proposal includes a list of all possible terms that the target generates tha
 The first and simplest example is the virus checking example. In this case, the appraiser requests virus checking results from the target and uses those results to make a security decision. 
 
 The request looks like 
-```
-@_p [(ASP vc a p t)]
-```
+
+@<sub>p</sub> [(ASP _vc_ _<span style="text-decoration:overline">SIGNAL_ACTIVE_LOW</span>a_ _p t_)]
+
