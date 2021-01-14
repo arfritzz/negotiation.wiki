@@ -48,11 +48,12 @@ The first and simplest example is the virus checking example. In this case, the 
 
 The request looks like 
 
-@<sub>p</sub> [(ASP _vc a p t_)]
+`R` = @<sub>p</sub> [(ASP _vc a p t_)]
 
-The possible evidence that may be returned is `mt`, for absence of evidence, `U hs (H vc)`, for a hash of the virus checker, or `SS (U hs (H vc)) (U hs (H sf))` a hash of the virus checker and a hash of the signature file ` 
+The possible evidence that may be returned is `mt`, for absence of evidence, `U hs (H vc)`, for a hash of the virus checker, or `SS (U hs (H vc)) (U hs (H sf))` a hash of the virus checker and a hash of the signature file. All together, these phrases can be seen below. This is the list of possible evidences that the target generates as a result of the request. 
 
-{mt, U hs (H vc), SS (U hs (H vc)) (U hs (H sf))}
+`P<sub>1</sub> `{mt, U hs (H vc), SS (U hs (H vc)) (U hs (H sf))}
 
+Lets then say the privacy policy filters of the third piece of evidence because it includes a Hash of the signature file and that is considered 
 
-
+`P<sub>2</sub>
