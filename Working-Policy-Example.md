@@ -75,3 +75,5 @@ t<sub>4</sub> = @t<sub>p</sub> [(ASP vc a ̄ p t)]
 Let's now say that sending a measurement of the signature server is sharing sensitive information for the target. The target filters out t<sub>1</sub> with the privacy policy. This means that the signature server blob would be marked as red. The proposal that the target replies with looks like 
 
 `P` = {t<sub>2</sub>,t<sub>3</sub>,t<sub>4</sub>}
+
+After receiving the proposal, the appraiser orders the terms and chooses one for attestation. This is beyond the scope of this work as we only touch on the privacy policy. 
