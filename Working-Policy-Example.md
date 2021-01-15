@@ -71,3 +71,7 @@ t<sub>2</sub> = @<sub>p</sub> {n} [ @<sub>ma</sub> {n} [(ASP h b ̄ p v) → SIG
 t<sub>3</sub> = @<sub>p</sub> {n} [(ASP vc a ̄ p t) → SIG]
 
 t<sub>4</sub> = @t<sub>p</sub> [(ASP vc a ̄ p t)]
+
+Let's now say that sending a measurement of the signature server is sharing sensitive information for the target. The target filters out t<sub>1</sub> with the privacy policy. This means that the signature server blob would be marked as red. The proposal that the target replies with looks like 
+
+`P` = {t<sub>2</sub>,t<sub>3</sub>,t<sub>4</sub>}
