@@ -57,3 +57,6 @@ The possible evidence that may be returned is `mt`, for absence of evidence, `U 
 Lets then say the privacy policy filters of the third piece of evidence because it includes a Hash of the signature file and that is considered 
 
 `P<sub>2</sub>
+
+
+@ p { n } [ @ q { n } [ ( A S P m c ̄ q s s ) → S I G ] → @ m a { n } [ ( A S P h  ̄b p v ) → S I G ] → ( A S P v c a ̄ p t ) → S I G ]
