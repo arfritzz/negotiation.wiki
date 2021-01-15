@@ -52,11 +52,22 @@ The request looks like
 
 The possible evidence that may be returned is `mt`, for absence of evidence, `U hs (H vc)`, for a hash of the virus checker, or `SS (U hs (H vc)) (U hs (H sf))` a hash of the virus checker and a hash of the signature file. All together, these phrases can be seen below. This is the list of possible evidences that the target generates as a result of the request. 
 
-`P<sub>1</sub> `{mt, U hs (H vc), SS (U hs (H vc)) (U hs (H sf))}
+`P`<sub>1</sub> = {mt, U hs (H vc), SS (U hs (H vc)) (U hs (H sf))}
 
-Lets then say the privacy policy filters of the third piece of evidence because it includes a Hash of the signature file and that is considered 
+Lets then say the privacy policy filters of the third piece of evidence because it includes a Hash of the signature file and that is considered sensitive information. The proposal then looks like 
 
-`P<sub>2</sub>
+`P`<sub>2</sub> = {mt, U hs (H vc)}
 
+A more complicated example is when the target asks the appraiser for the following request. 
 
-@ p { n } [ @ q { n } [ ( A S P m c ̄ q s s ) → S I G ] → @ m a { n } [ ( A S P h  ̄b p v ) → S I G ] → ( A S P v c a ̄ p t ) → S I G ]
+`R` =  @<sub>p</sub> {n} [@<sub>q</sub> {n} [(ASP m c ̄ q ss) → SIG] → @<sub>ma</sub> {n} [(ASP h b ̄ p v) → SIG] → (ASP vc a ̄ p t) → SIG]
+
+Once the target receives this phrase, they generate all the possible terms that fit this request. 
+
+t<sub>1</sub> =  @<sub>p</sub> {n} [@<sub>q</sub> {n} [(ASP m c ̄ q ss) → SIG] → @<sub>ma</sub> {n} [(ASP h b ̄ p v) → SIG] → (ASP vc a ̄ p t) → SIG]
+
+t<sub>2</sub> = @<sub>p</sub> {n} [ @<sub>ma</sub> {n} [(ASP h b ̄ p v) → SIG] → (ASP vc a ̄ p t) → SIG]
+
+t<sub>3</sub> = @<sub>p</sub> {n} [(ASP vc a ̄ p t) → SIG]
+
+t<sub>4</sub> = @t<sub>p</sub> [(ASP vc a ̄ p t)]
